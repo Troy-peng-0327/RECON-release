@@ -1,0 +1,74 @@
+__include__: [
+  './dataset/coco_detection.yml',
+  './runtime.yml',
+  './include/dataloader.yml',
+  './include/optimizer.yml',
+  './include/rtdetr_r50vd.yml',
+]
+
+# ============================================================================
+# RECON on RGBT-Tiny: 12-epoch main training, with learning-rate decay at epoch 8.
+# Use -t to initialize from the dual-stream checkpoint produced by tools/make_dual_init.py.
+# ============================================================================
+
+output_dir: ./output/recon_rgbt_tiny
+
+RTDETR:
+  backbone: PResNetDualCoSFE
+
+PResNetDualCoSFE:
+  depth: 50
+  variant: d
+  num_stages: 4
+  return_idx: [1, 2, 3]
+  freeze_at: 0
+  freeze_norm: True
+  pretrained: False
+  cosfe_work_ch: [128, 256, 384, 384]
+  cosfe_blocks: [1, 1, 1, 3]
+  cosfe_noact: True
+  fusion: marf          # Modality-Aware Residual Fusion (zero-init residual on the concat merge)
+
+num_classes: 7
+remap_mscoco_category: False
+
+train_dataloader:
+  dataset:
+    type: CocoDetectionDual
+    img_folder: ./data/RGBT-Tiny/visible/images/train
+    ann_file:   ./data/RGBT-Tiny/thermal_train2017.json
+    transforms:
+      ops:
+        - {type: RandomZoomOut, fill: 0}
+        - {type: RandomIoUCrop, p: 0.8}
+        - {type: SanitizeBoundingBox, min_size: 1}
+        - {type: RandomHorizontalFlip}
+        - {type: Resize, size: [640, 640]}
+        - {type: ConvertDtype}
+        - {type: SanitizeBoundingBox, min_size: 1}
+        - {type: ConvertBox, out_fmt: 'cxcywh', normalize: True}
+  batch_size: 16
+val_dataloader:
+  dataset:
+    type: CocoDetectionDual
+    img_folder: ./data/RGBT-Tiny/visible/images/val
+    ann_file:   ./data/RGBT-Tiny/thermal_test2017.json
+    transforms:
+      ops:
+        - {type: Resize, size: [640, 640]}
+        - {type: ConvertDtype}
+  batch_size: 16
+
+epoches: 12
+optimizer:
+  lr: 0.0004
+  params:   # narrow the 1e-5 group to ONLY the pretrained R50 streams; CoSFE/MARF -> base 4e-4
+    - params: 'backbone\.(rgb|ir)\.'
+      lr: 0.00001
+    - params: '^(?=.*encoder(?=.*bias|.*norm.*weight)).*$'
+      weight_decay: 0.
+    - params: '^(?=.*decoder(?=.*bias|.*norm.*weight)).*$'
+      weight_decay: 0.
+lr_scheduler:
+  milestones: [8]
+  gamma: 0.1
