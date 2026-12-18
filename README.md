@@ -6,7 +6,7 @@
 
 **AAAI 2027**
 
-Peiran Peng · Zhenghao Hu · Shiqi Huang · Haolin Song · Runqin Xu · [Pin Lv](https://people.ucas.edu.cn/~lvpin)
+Peiran Peng · Zhenghao Hu · Shiqi Huang · Haolin Song · Runqin Xu · Pin Lv
 
 Institute of Automation, Chinese Academy of Sciences · University of Chinese Academy of Sciences · University College London
 

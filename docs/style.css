@@ -46,7 +46,7 @@ h1 span{display:block;font:560 clamp(23px,2.25vw,32px)/1.22 var(--serif);letter-
 .institute{flex-basis:100%}
 [lang=zh-CN]{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 .institute span{display:inline-block;color:#294c7b;margin-left:6px}
-.authors a:hover,.institute:hover,.downloads a:hover{text-decoration:underline;text-underline-offset:3px}
+.institute:hover,.downloads a:hover{text-decoration:underline;text-underline-offset:3px}
 .actions{justify-content:center;gap:12px;margin:25px auto 31px}
 .pill{gap:9px;justify-content:center;padding:0 21px;min-height:44px;background:white;font-size:14px;font-weight:740;border-radius:30px;border:1px solid #cfd9e7;box-shadow:0 4px 10px #2539630b}
 .primary,.dark{color:white;border-color:transparent}
@@ -133,7 +133,7 @@ footer a{gap:7px}
 .downloads{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;font-size:14px;color:var(--blue);font-weight:700;margin-top:16px}
 .contact{display:grid;gap:4px}
 .lab span+span::before{content:"·";margin-right:7px}
-.contact a:first-child{color:var(--ink);font-weight:740;margin-bottom:3px}
+.contact > span:first-child{color:var(--ink);font-weight:740;margin-bottom:3px}
 body:has(dialog[open]){overflow:hidden}
 #lightbox{position:fixed;max-width:96vw;max-height:96dvh;padding:0 16px 16px;border:0;border-radius:16px;color:var(--ink)}
 #lightbox::backdrop{background:#081528db;backdrop-filter:blur(6px)}
