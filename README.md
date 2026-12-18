@@ -8,7 +8,9 @@
 
 Peiran Peng · Zhenghao Hu · Shiqi Huang · Haolin Song · Runqin Xu · Pin Lv
 
-Institute of Automation, Chinese Academy of Sciences · University of Chinese Academy of Sciences · University College London
+Institute of Automation, Chinese Academy of Sciences<br>
+School of Artificial Intelligence, University of Chinese Academy of Sciences<br>
+University College London
 
 **[Project page](https://troy-peng-0327.github.io/RECON-release/)** · [arXiv](https://arxiv.org/abs/2612.16106) · [Paper PDF](https://arxiv.org/pdf/2612.16106) · [Model weights](weights/recon_rgbt_tiny_48.2.pth) · [BibTeX](#citation)
 

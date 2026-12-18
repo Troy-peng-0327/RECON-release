@@ -39,11 +39,11 @@ nav a:hover,nav a[aria-current],.repo:hover,footer a:hover{color:var(--blue)}
 i{width:7px;height:7px;display:inline-block;border-radius:50%;background:#3267c1;box-shadow:0 0 0 4px #376ed512}
 h1{font:760 clamp(62px,6.4vw,86px)/1.07 var(--serif);letter-spacing:-.052em;margin:10px auto 0;color:#12294e}
 h1 span{display:block;font:560 clamp(23px,2.25vw,32px)/1.22 var(--serif);letter-spacing:-.026em;margin:5px auto 0;text-wrap:balance;color:#203d65}
-.authors,.affiliations{display:flex;justify-content:center;flex-wrap:wrap}
+.authors{display:flex;justify-content:center;flex-wrap:wrap}
 .authors{margin:21px auto 10px;gap:5px 22px;font-size:17px;font-weight:720}
 .authors sup,.affiliations sup{color:var(--blue);font-weight:750;margin:0 2px}
-.affiliations{gap:1px 17px;font-size:13px;color:#40536f;font-weight:570;max-width:970px;margin:auto}
-.institute{flex-basis:100%}
+.affiliations{display:grid;justify-items:center;gap:3px;font-size:13px;color:#40536f;font-weight:570;max-width:970px;margin:auto}
+.affiliations > *{max-width:100%}
 [lang=zh-CN]{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
 .institute span{display:inline-block;color:#294c7b;margin-left:6px}
 .institute:hover,.downloads a:hover{text-decoration:underline;text-underline-offset:3px}
