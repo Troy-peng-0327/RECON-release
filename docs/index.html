@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RECON · RGBT Tiny Object Detection | AAAI 2027</title>
+  <meta name="citation_title" content="RECON: A Recover-and-Convert Network for RGBT Tiny Object Detection">
+  <meta name="citation_author" content="Peng, Peiran">
+  <meta name="citation_author" content="Hu, Zhenghao">
+  <meta name="citation_author" content="Huang, Shiqi">
+  <meta name="citation_author" content="Song, Haolin">
+  <meta name="citation_author" content="Xu, Runqin">
+  <meta name="citation_author" content="Lv, Pin">
+  <meta name="citation_publication_date" content="2026/12/10">
+  <meta name="citation_arxiv_id" content="2612.16106">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.16106">
+  <meta name="description" content="RECON enhances visible and thermal features at each backbone stage and fuses them at three scales for tiny object detection.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body id="top">
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h6"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.16.08 1.78 1.2 1.78 1.2 1.04 1.76 2.71 1.25 3.38.95.1-.74.4-1.25.73-1.54-2.57-.29-5.28-1.29-5.28-5.72 0-1.27.46-2.3 1.2-3.11-.12-.29-.52-1.48.11-3.07 0 0 .99-.32 3.18 1.19a11.2 11.2 0 0 1 5.79 0c2.21-1.51 3.2-1.19 3.2-1.19.62 1.59.22 2.78.1 3.07.74.81 1.2 1.84 1.2 3.11 0 4.44-2.72 5.42-5.3 5.71.41.36.79 1.06.79 2.15v3.19c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .7Z"/></symbol>
+  <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="quote" viewBox="0 0 24 24"><path d="M10 5H3v8h4c0 3-1 4-3 5l1 2c4-1 5-4 5-8zm11 0h-7v8h4c0 3-1 4-3 5l1 2c4-1 5-4 5-8z"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></symbol>
+</svg>
+<header>
+  <div class="bar wrap">
+    <div class="identity">
+      <a href="https://www.ia.cas.cn/" target="_blank" rel="noopener" title="中国科学院自动化研究所"><img src="assets/casia.jpg" width="510" height="82" alt="Institute of Automation, Chinese Academy of Sciences"></a>
+      <a class="brand" href="#top">RECON</a>
+    </div>
+    <button id="menu" aria-expanded="false" aria-controls="sections" aria-label="Toggle navigation"><svg><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+    <nav id="sections" aria-label="Paper sections">
+      <a href="#abstract">Abstract</a><a href="#architecture">Architecture</a>
+      <a href="#qualitative">Qualitative</a><a href="#results">Results</a><a href="#citation">BibTeX</a>
+    </nav>
+    <a class="repo" href="https://github.com/Troy-peng-0327/RECON-release" aria-label="GitHub repository" target="_blank" rel="noopener"><svg><use href="#github"/></svg></a>
+  </div>
+  <div id="progress"></div>
+</header>
+<main>
+  <div class="intro">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="wrap hero">
+      <div class="venue"><i></i>AAAI 2027</div>
+      <h1>RECON<span>A Recover-and-Convert Network for RGBT Tiny Object Detection</span></h1>
+      <div class="authors">
+        <span>Peiran Peng<sup>1</sup></span><span>Zhenghao Hu<sup>1,2</sup></span><span>Shiqi Huang<sup>3</sup></span>
+        <span>Haolin Song<sup>1,2</sup></span><span>Runqin Xu<sup>1</sup></span><span>Pin Lv<sup>1,✉</sup></span>
+      </div>
+      <div class="affiliations">
+        <a class="institute" href="https://www.ia.cas.cn/" target="_blank" rel="noopener"><sup>1</sup>Institute of Automation, Chinese Academy of Sciences <span lang="zh-CN">中国科学院自动化研究所</span></a>
+        <span><sup>2</sup>School of Artificial Intelligence, University of Chinese Academy of Sciences</span>
+        <span><sup>3</sup>University College London</span>
+      </div>
+      <div class="actions">
+        <a class="pill dark arxiv" href="https://arxiv.org/abs/2612.16106" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M3 17h16M8 7h7M8 11h4"/></svg>arXiv:2612.16106</a>
+        <a class="pill primary" href="https://arxiv.org/pdf/2612.16106" target="_blank" rel="noopener"><svg><use href="#paper"/></svg>Paper (PDF)</a>
+        <a class="pill" href="https://github.com/Troy-peng-0327/RECON-release" target="_blank" rel="noopener"><svg><use href="#github"/></svg>Code</a>
+        <a class="pill" href="https://github.com/Troy-peng-0327/RECON-release/tree/main/weights" target="_blank" rel="noopener"><svg><use href="#stack"/></svg>Weights</a>
+        <a class="pill" href="#citation"><svg><use href="#quote"/></svg>BibTeX</a>
+      </div>
+      <figure class="viewer">
+        <div class="split">
+          <img id="ir" src="assets/traffic-infrared.png" alt="Thermal view of traffic at night" fetchpriority="high">
+          <img id="rgb" src="assets/traffic-visible.png" alt="Visible view of traffic at night" fetchpriority="high">
+          <span class="tag left"><i></i>Visible</span><span class="tag right"><i></i>Thermal</span>
+          <div class="divider"><span><svg><use href="#swap"/></svg></span></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Visible image percentage" id="reveal">
+          <button class="zoom" id="expandScene" aria-label="View complete image pair"><svg><use href="#expand"/></svg></button>
+        </div>
+        <figcaption class="toolbar">
+          <div class="choices" id="scenes" role="group" aria-label="RGBT-Tiny example">
+            <button data-key="traffic" aria-pressed="true">Night traffic</button><button data-key="city" aria-pressed="false">Daytime city</button><button data-key="avenue" aria-pressed="false">Avenue</button>
+          </div>
+          <span>Drag to compare · Boxes show RGBT-Tiny annotations</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section id="abstract" class="wrap block">
+    <div class="summary">
+      <div>
+        <div class="kicker">Abstract</div>
+        <h2>How downsampling affects tiny objects</h2>
+        <p>For a vehicle just a few pixels wide, even a small loss of contrast can make it hard to distinguish from the road. In our RGBT-Tiny baseline, target-to-background contrast in the two highest frequency bands falls to <strong>63% and 60%</strong> of its stage 1 value by stage 3.</p>
+        <p>We use features from both cameras to enhance each stream after every backbone stage, starting at the highest resolution. At three scales, RECON learns how to weight the visible and thermal features at each location before combining them.</p>
+        <p>With two ResNet-50 backbones, RECON achieves <strong>48.2 AP<sup>s</sup></strong> on RGBT-Tiny and <strong>57.4 AP<sub>50</sub></strong> on RGBTDronePerson. On FLIR-aligned and LLVIP, it improves AP over Dual RT-DETR (cat) by 1.7 and 1.2 points, respectively.</p>
+        <details><summary>Read the full abstract</summary><p id="fullAbstract">Round-the-clock wide-area surveillance often requires detecting targets only a few pixels wide under varying illumination, motivating paired visible–thermal (RGBT) sensing. On a size-stratified benchmark, pooled AP can conceal whether an improvement delivers consistent gains across size bins or merely redistributes accuracy among them. In RGBT detectors, recovering detail attenuated by downsampling and deciding how much each stream should be trusted are often coupled in a single cross-modal module, whose placement is typically inherited from architectural convention. For such tiny targets, the two roles are better addressed at different locations: recoverable evidence is concentrated in shallow, high-resolution stages, whereas modality contributions can be modeled when the streams are combined. We therefore propose RECON, a REcover-and-COnvert Network that assigns these roles to two dedicated steps. Cross-Modal Spatial-Frequency Enhancement recovers attenuated detail after every backbone stage, selecting spatial kernels per channel and spectral transforms per frequency bin under joint bimodal guidance. Modality-Aware Residual Fusion then converts the recovered evidence at each merge by jointly recalibrating channels and learning spatially varying modality contributions. Both components are introduced through zero-initialized residual paths, preserving the baseline function at initialization. RECON reaches 48.2 AP<sup>s</sup> on RGBT-Tiny and achieves 57.4 AP<sub>50</sub> on RGBTDronePerson. It achieves strong performance across four RGBT benchmarks, covering both tiny-object and general-scale detection scenarios.</p></details>
+      </div>
+      <figure class="paper-figure">
+        <button class="enlarge" data-title="Target contrast across frequencies and backbone stages"><img src="assets/diagnosis.png" loading="lazy" alt="Frequency knockout plot and heatmap of contrast retained across stages S1 through S4"><svg><use href="#expand"/></svg></button>
+        <figcaption>Figure 2 · Target contrast relative to stage 1.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="tint">
+  <section class="wrap block" id="architecture">
+    <div class="kicker">Architecture</div>
+    <h2>Feature enhancement and fusion in RECON</h2>
+    <div class="method">
+      <div id="stages" role="group" aria-label="Explore the architecture">
+        <button aria-pressed="true" data-key="overview"><strong>Two-stream RT-DETR</strong><span>Separate ResNet-50 backbones process the visible and thermal images. The RT-DETR encoder receives fused features at strides of 8, 16 and 32.</span></button>
+        <button aria-pressed="false" data-key="recover"><strong>Feature enhancement (CoSFE)</strong><span>After each backbone stage, CoSFE uses both streams to weight spatial kernels by channel and spectral transforms by frequency bin.</span></button>
+        <button aria-pressed="false" data-key="convert"><strong>Feature fusion (MARF)</strong><span>At each scale, MARF learns how much weight to give each stream at each location. It refines the weighted sum and adds it to the output of the concatenation branch.</span></button>
+      </div>
+      <figure class="paper-figure">
+        <button class="enlarge" id="diagram" data-view="overview" data-title="Figure 3 · RECON architecture">
+          <img src="assets/method1.png" alt="RECON detector with CoSFE after backbone stages and MARF at merges" loading="lazy">
+          <svg><use href="#expand"/></svg>
+        </button>
+        <figcaption id="diagramLabel" aria-live="polite">Figure 3 &middot; RECON architecture</figcaption>
+      </figure>
+    </div>
+  </section>
+  </div>
+
+  <section class="wrap block" id="qualitative">
+    <div class="title-row">
+      <div><div class="kicker">Qualitative comparison</div><h2>Day and night scenes from RGBT-Tiny</h2></div>
+      <div class="choices" id="light" role="group" aria-label="Time of day">
+        <button data-key="day" aria-pressed="true">Daytime</button><button data-key="night" aria-pressed="false">Nighttime</button>
+      </div>
+    </div>
+    <div class="compare">
+      <figure><figcaption>Visible · Ground truth</figcaption><button class="enlarge" data-title="Visible · Ground truth"><img src="assets/day-rgbgt.png" alt="Visible ground truth" loading="lazy"><svg><use href="#expand"/></svg></button></figure>
+      <figure><figcaption><select id="detector" aria-label="Comparison detector"><option value="baseline">Dual RT-DETR (cat)</option><option value="qfdet">QFDet</option><option value="coxnet">COXNet</option></select></figcaption><button class="enlarge" data-title="Dual RT-DETR (cat)"><img src="assets/day-baseline.png" alt="Dual RT-DETR detections" loading="lazy"><svg><use href="#expand"/></svg></button></figure>
+      <figure><figcaption>RECON</figcaption><button class="enlarge" data-title="RECON"><img src="assets/day-ours.png" alt="RECON detections" loading="lazy"><svg><use href="#expand"/></svg></button></figure>
+    </div>
+    <div class="legend"><span>Thermal detections</span><span>Matched</span><span>Missed</span><span>Unmatched prediction</span></div>
+    <p class="note" id="sceneNote" aria-live="polite">The visible image shows ground truth. The two thermal images show predictions from the selected detector and RECON.</p>
+  </section>
+  <div class="tint">
+  <section class="wrap block" id="results">
+    <div class="kicker">Results</div>
+    <h2>RECON and Dual RT-DETR on four RGBT benchmarks</h2>
+    <div id="datasets" class="choices" role="group" aria-label="Choose benchmark">
+      <button data-key="tiny" aria-pressed="true">RGBT-Tiny</button><button data-key="drone" aria-pressed="false">RGBTDronePerson</button>
+      <button data-key="flir" aria-pressed="false">FLIR-aligned</button><button data-key="llvip" aria-pressed="false">LLVIP</button>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="score"><div id="metric"></div><strong id="value"></strong><p id="gain"></p></div>
+      <div class="results-data">
+        <div class="keys"><span>Dual RT-DETR (cat)</span><span>RECON</span></div>
+        <div id="chart"></div>
+      </div>
+    </div>
+    <p class="note" id="protocol"></p>
+    <details class="ablation"><summary>CoSFE placement and accuracy by object size</summary>
+      <div class="summary">
+        <p>Moving CoSFE from the three fusion points to all four backbone stages raises AP<sup>s</sup> from 45.8 to 48.2 with MARF fixed. With CoSFE in the backbones, RECON outperforms the concatenation baseline on extremely tiny, tiny and small objects. These three groups account for about 98% of the RGBT-Tiny test instances.</p>
+        <button class="enlarge" data-title="Recovery placement and accuracy by size"><img src="assets/motivation.png" loading="lazy" alt="Effects of recovery placement across size bins"><svg><use href="#expand"/></svg></button>
+      </div>
+    </details>
+  </section>
+  </div>
+  <section class="wrap block" id="citation">
+    <div class="title-row"><h2>BibTeX</h2><button class="pill" id="copyBib"><svg><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button></div>
+    <pre><code id="bib">@misc{peng2026reconrecoverandconvertnetworkrgbt,
+  title={RECON: A Recover-and-Convert Network for RGBT Tiny Object Detection},
+  author={Peiran Peng and Zhenghao Hu and Shiqi Huang and Haolin Song and Runqin Xu and Pin Lv},
+  year={2026},
+  eprint={2612.16106},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.16106},
+}</code></pre>
+    <div class="downloads">
+      <a href="https://arxiv.org/bibtex/2612.16106" target="_blank" rel="noopener">View on arXiv</a>
+      <a href="assets/RECON.bib" download>Download BibTeX</a>
+      <a href="https://arxiv.org/pdf/2612.16106v1" target="_blank" rel="noopener">PDF (v1)</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="contact">
+      <span>Corresponding author · Pin Lv <span lang="zh-CN">吕品</span></span>
+      <a href="https://www.ia.cas.cn/jgsz/kyxt/fzxtrz/" target="_blank" rel="noopener" lang="zh-CN" class="lab"><span>中国科学院自动化研究所</span><span>复杂系统认知与决策国家级重点实验室</span></a>
+      <a href="https://english.ia.cas.cn/rd/202612/t20261214_1240809.html" target="_blank" rel="noopener">State Key Laboratory of Cognition and Decision-Making for Complex Systems</a>
+    </div>
+    <a href="#top">Back to top <svg><use href="#up"/></svg></a>
+  </div>
+</footer>
+<dialog id="lightbox" aria-labelledby="modalHeading">
+  <div><strong id="modalHeading"></strong><button aria-label="Close" id="close">×</button></div>
+  <div class="viewport" tabindex="0"></div>
+</dialog>
+</body>
+</html>
