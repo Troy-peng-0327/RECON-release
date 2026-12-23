@@ -31,9 +31,14 @@ class RTDETR(nn.Module):
         if self.multi_scale and self.training:
             sz = np.random.choice(self.multi_scale)
             x = F.interpolate(x, size=[sz, sz])
+        input_hw = tuple(x.shape[-2:])
         x = self.backbone(x)              # 6-channel RGBT in -> 3 fused pyramid levels
         x = self.encoder(x)               # neck -> [P3, P4, P5] @ 256ch
         x = self.decoder(x, targets)      # queries -> {pred_logits, pred_boxes, aux_outputs}
+        if self.training:
+            # All query groups use the same post-multiscale image coordinates.
+            for branch in [x, *x.get('aux_outputs', []), *x.get('dn_aux_outputs', [])]:
+                branch['safit_hw'] = input_hw
         return x
 
     def deploy(self, ):

@@ -109,6 +109,10 @@ The JSON contains image IDs, category IDs, boxes in `[x, y, width, height]` form
 
 ## Train on RGBT-Tiny
 
+The [default training configuration](configs/rgbt/rgbt_tiny_recon.yml) uses GIoU for box regression and [SAFit-g](https://arxiv.org/abs/2406.14482) for Hungarian matching. The regression term is `2 × (1 − GIoU)`. The matching term is `−2 × SAFit-g`, where SAFit-g blends GIoU and normalized Wasserstein distance similarity based on the target box area after multi-scale resizing. Classification and L1 terms are unchanged.
+
+By default, `SetCriterion.scale_regression` is `False` and `SetCriterion.matcher.scale_matching` is `True`. Set `scale_matching` to `False` to use GIoU for both. The reported 48.2 AP<sup>s</sup> is for the existing checkpoint. Evaluation still uses the original SAFit metric.
+
 Download the [RT-DETR-R50vd checkpoint pretrained on COCO + Objects365](https://github.com/lyuwenyu/storage/releases/download/v0.1/rtdetr_r50vd_2x_coco_objects365_from_paddle.pth) into `weights/`. The conversion script copies the pretrained backbone into both streams and preserves the encoder and decoder parameters.
 
 ```bash

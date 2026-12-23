@@ -12,6 +12,7 @@ import torch.nn.functional as F
 import torchvision
 
 # from torchvision.ops import box_convert, generalized_box_iou
+from .safit_g import safit_g
 from .box_ops import box_cxcywh_to_xyxy, box_iou, generalized_box_iou
 
 from src.misc.dist import get_world_size, is_dist_available_and_initialized
@@ -30,7 +31,7 @@ class SetCriterion(nn.Module):
     __inject__ = ['matcher', ]
 
     def __init__(self, matcher, weight_dict, losses, alpha=0.2, gamma=2.0, eos_coef=1e-4,
-                 num_classes=80):
+                 num_classes=80, scale_regression=False):
         """ Create the criterion.
         Parameters:
             num_classes: number of object categories, omitting the special no-object category
@@ -42,7 +43,10 @@ class SetCriterion(nn.Module):
         super().__init__()
         self.num_classes = num_classes
         self.matcher = matcher
-        self.weight_dict = weight_dict
+        self.scale_regression = scale_regression
+        self.weight_dict = dict(weight_dict)
+        if scale_regression:
+            self.weight_dict['loss_safitg'] = self.weight_dict.pop('loss_giou')
         self.losses = losses
 
         empty_weight = torch.ones(self.num_classes + 1)
@@ -163,6 +167,9 @@ class SetCriterion(nn.Module):
 
         losses['loss_bbox'] = F.l1_loss(src_boxes, target_boxes, reduction='none').sum() / num_boxes
 
+        if self.scale_regression:
+            losses['loss_safitg'] = (1 - safit_g(src_boxes, target_boxes, outputs['safit_hw'])).sum() / num_boxes
+            return losses
         loss_giou = 1 - torch.diag(generalized_box_iou(
                 box_cxcywh_to_xyxy(src_boxes),
                 box_cxcywh_to_xyxy(target_boxes)))

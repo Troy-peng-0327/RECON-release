@@ -17,6 +17,11 @@ RTDETR:
   backbone: PResNetDualCoSFE
   multi_scale: [640, 640, 640, 672, 704, 736, 768, 800]
 
+SetCriterion:
+  scale_regression: False
+  matcher:
+    scale_matching: True
+
 PResNetDualCoSFE:
   depth: 50
   variant: d
